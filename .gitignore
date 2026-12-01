@@ -22,3 +22,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+public/models/lexus-lx-600.A-plain.glb
+public/models/lexus-lx-600.B-quantized.glb
