@@ -1,0 +1,91 @@
+{
+  "vehicle": "hilux",
+  "wheels": {
+    "front_posX": {
+      "centre": [
+        0.788,
+        0.381,
+        -1.441
+      ],
+      "parts": [
+        "WHEEL_front_posX_1_wheel_rf1",
+        "WHEEL_front_posX_2_wheel_rf5",
+        "WHEEL_front_posX_3_wheel_rf0",
+        "WHEEL_front_posX_4_wheel_rf2",
+        "WHEEL_front_posX_5_wheel_rf4",
+        "WHEEL_front_posX_6_wheel_rf3",
+        "WHEEL_front_posX_7_wheel_rf6"
+      ]
+    },
+    "rear_posX": {
+      "centre": [
+        0.788,
+        0.381,
+        1.643
+      ],
+      "parts": [
+        "WHEEL_rear_posX_8_wheel_rf1",
+        "WHEEL_rear_posX_9_wheel_rf5",
+        "WHEEL_rear_posX_10_wheel_rf0",
+        "WHEEL_rear_posX_11_wheel_rf2",
+        "WHEEL_rear_posX_12_wheel_rf4",
+        "WHEEL_rear_posX_13_wheel_rf3",
+        "WHEEL_rear_posX_14_wheel_rf6"
+      ]
+    },
+    "rear_negX": {
+      "centre": [
+        -0.789,
+        0.381,
+        1.643
+      ],
+      "parts": [
+        "WHEEL_rear_negX_15_wheel_rf1",
+        "WHEEL_rear_negX_16_wheel_rf5",
+        "WHEEL_rear_negX_17_wheel_rf0",
+        "WHEEL_rear_negX_18_wheel_rf2",
+        "WHEEL_rear_negX_19_wheel_rf4",
+        "WHEEL_rear_negX_20_wheel_rf3",
+        "WHEEL_rear_negX_21_wheel_rf6"
+      ]
+    },
+    "front_negX": {
+      "centre": [
+        -0.789,
+        0.381,
+        -1.441
+      ],
+      "parts": [
+        "WHEEL_front_negX_22_wheel_rf1",
+        "WHEEL_front_negX_23_wheel_rf5",
+        "WHEEL_front_negX_24_wheel_rf0",
+        "WHEEL_front_negX_25_wheel_rf2",
+        "WHEEL_front_negX_26_wheel_rf4",
+        "WHEEL_front_negX_27_wheel_rf3",
+        "WHEEL_front_negX_28_wheel_rf6"
+      ]
+    }
+  },
+  "bounds": {
+    "min": [
+      -1.0390682938158142,
+      -0.0016291227081511872,
+      -2.4283909256294716
+    ],
+    "max": [
+      1.0384768257630577,
+      1.887925769550407,
+      2.897402825548028
+    ],
+    "size": [
+      2.077545119578872,
+      1.889554892258558,
+      5.3257937511775
+    ]
+  },
+  "middle": [
+    -0.0002957340263782804,
+    0.943148323421128,
+    0.23450594995927831
+  ]
+}

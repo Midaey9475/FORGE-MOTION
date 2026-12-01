@@ -1,0 +1,95 @@
+{
+  "heroWheel": "front_posX",
+  "wheels": {
+    "front_posX": {
+      "centre": [
+        1.76,
+        0.81,
+        1.83
+      ],
+      "parts": [
+        "WHEEL_front_posX_4_disc",
+        "WHEEL_front_posX_5_material",
+        "WHEEL_front_posX_8_Material_009",
+        "WHEEL_front_posX_11_6__66",
+        "WHEEL_front_posX_13_tire",
+        "WHEEL_front_posX_16_Tire_black",
+        "WHEEL_front_posX_17_Material_016",
+        "WHEEL_front_posX_35_roll",
+        "WHEEL_front_posX_36_material"
+      ]
+    },
+    "rear_posX": {
+      "centre": [
+        1.76,
+        0.81,
+        -3.71
+      ],
+      "parts": [
+        "WHEEL_rear_posX_1_Material_006",
+        "WHEEL_rear_posX_2_8__68",
+        "WHEEL_rear_posX_9_material",
+        "WHEEL_rear_posX_18_material",
+        "WHEEL_rear_posX_19_disc",
+        "WHEEL_rear_posX_21_material",
+        "WHEEL_rear_posX_24_roll",
+        "WHEEL_rear_posX_28_Material_011",
+        "WHEEL_rear_posX_29_Material_010",
+        "WHEEL_rear_posX_32_Material_005"
+      ]
+    },
+    "front_negX": {
+      "centre": [
+        -1.64,
+        0.81,
+        1.83
+      ],
+      "parts": [
+        "WHEEL_front_negX_3_roll",
+        "WHEEL_front_negX_15_material",
+        "WHEEL_front_negX_20_Material_003",
+        "WHEEL_front_negX_23_Material_014",
+        "WHEEL_front_negX_26_Material_004",
+        "WHEEL_front_negX_31_disc",
+        "WHEEL_front_negX_33_material",
+        "WHEEL_front_negX_34_Material_015"
+      ]
+    },
+    "rear_negX": {
+      "centre": [
+        -1.64,
+        0.81,
+        -3.71
+      ],
+      "parts": [
+        "WHEEL_rear_negX_6_Material_007",
+        "WHEEL_rear_negX_7_Material_012",
+        "WHEEL_rear_negX_10_Material_008",
+        "WHEEL_rear_negX_12_material",
+        "WHEEL_rear_negX_14_5__65",
+        "WHEEL_rear_negX_22_Material_013",
+        "WHEEL_rear_negX_25_disc",
+        "WHEEL_rear_negX_27_material",
+        "WHEEL_rear_negX_30_roll"
+      ]
+    }
+  },
+  "bounds": {
+    "min": [
+      -2.137819284193743,
+      -0.013211230746945418,
+      -6.141927398423832
+    ],
+    "max": [
+      2.2537483272662304,
+      3.6732024569118362,
+      3.821134136500633
+    ],
+    "size": [
+      4.3915676114599735,
+      3.686413687658782,
+      9.963061534924464
+    ]
+  },
+  "approxScaleToMetres": 0.5118908462145382
+}

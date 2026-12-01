@@ -1,0 +1,232 @@
+/* =====================================================================
+   index.css
+   Tailwind + the FORGE MOTION brand colours and fonts.
+   (Tailwind v4 reads these "theme" values and creates classes from them,
+   for example bg-obsidian, text-champagne, font-display, font-mono.)
+
+   RESPONSIVE NOTES (read this before changing sizes)
+   The page is locked to one screen (no page scrolling), so every chapter has to
+   FIT the screen, whatever its width AND height. Three ideas make that work:
+
+   1. The root font size shrinks on small screens (see "html" below).
+      Almost every size in the site is in rem, so the whole page scales with it.
+   2. A few "screen shape" variants (compact, short, tiny, micro, land ...) switch
+      things off or rearrange them. Use them like md: in class names, e.g.
+      "short:hidden" = hide this when the screen is short.
+   3. A few shared classes (fm-frame, fm-h1, fm-btn ...) hold the sizes that every
+      chapter shares, so a chapter does not have to repeat them.
+   ===================================================================== */
+
+@import 'tailwindcss';
+*{scrollbar-width: none;}
+
+@theme {
+  /* Brand colours */
+  --color-obsidian: #101419; /* primary */
+  --color-graphite: #252d35; /* secondary surfaces */
+  --color-champagne: #c5a779; /* premium accent: use sparingly */
+  --color-titanium: #89939c; /* quiet text and borders */
+  --color-ivory: #f1f0ec; /* light text and light backgrounds */
+
+  /* Fonts */
+  --font-display: 'Faster One', 'Inter Variable', sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* ---------------------------------------------------------------------
+   SCREEN SHAPE VARIANTS
+   Order matters: a later variant wins over an earlier one.
+     compact  phones, small tablets and short windows (anything that is not "roomy")
+     roomy    a normal desktop or tablet screen (at least 768 wide and 521 high)
+     wide-nav room for the full menu in the top bar (desktop only)
+     land     landscape-ish screens: the text sits on the left, the vehicle on the right
+     portrait the opposite: tall screens, where the text sits on top and the vehicle below it
+     short    480 high or less is not enough for everything: hide the extras
+     tiny     400 high or less (phones turned sideways)
+     micro    300 high or less (the very smallest screens)
+     slim     340 wide or less
+   --------------------------------------------------------------------- */
+@custom-variant roomy (@media (min-width: 768px) and (min-height: 521px));
+/* (written as "not roomy" because Tailwind drops the second half of a comma list) */
+@custom-variant compact (@media not all and (min-width: 768px) and (min-height: 521px));
+@custom-variant wide-nav (@media (min-width: 1024px) and (min-height: 521px));
+@custom-variant land (@media (min-aspect-ratio: 6/5));
+@custom-variant portrait (@media (max-aspect-ratio: 5999/5000));
+@custom-variant short (@media (max-height: 520px));
+@custom-variant tiny (@media (max-height: 400px));
+@custom-variant micro (@media (max-height: 300px));
+@custom-variant slim (@media (max-width: 340px));
+
+/* ---------------------------------------------------------------------
+   THE ROOT FONT SIZE
+   16px on a normal screen. On small screens it shrinks (never below 12px),
+   following whichever is tighter: the width or the height of the screen.
+   Because sizes are in rem, everything scales together.
+   --------------------------------------------------------------------- */
+html {
+  font-size: clamp(12px, min(4.4vw, 3.5dvh), 16px);
+  /* Stops phones from making text bigger on their own when turned sideways */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Make the page fill the screen with no scrollbars (the 3D scene is full-screen) */
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-obsidian);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+/* "dvh" is the screen height that ignores the phone's address bar, so nothing hides under it */
+@supports (height: 100dvh) {
+  body,
+  #root {
+    height: 100dvh;
+  }
+}
+
+/* Nicer text rendering. The other two lines stop the page from being dragged or bounced on touch screens. */
+body {
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+/* ---------------------------------------------------------------------
+   THE SPACE AROUND EVERY CHAPTER
+   These variables describe the free area of the screen. Every chapter uses them,
+   so the text never slides under the top bar, the chapter numbers or the corner badge.
+     --fm-px      space on the left and right
+     --fm-tr      extra space on the right for the chapter numbers (small screens only)
+     --fm-top     space at the top for the logo bar (+ the Car / Truck / Bus tabs in chapters 1 and 2)
+     --fm-bottom  space at the bottom (for the corner badge)
+   --------------------------------------------------------------------- */
+:root {
+  --fm-bar-pt: clamp(0.4rem, 2.4dvh, 1.5rem); /* space above the logo */
+  --fm-logo-h: clamp(1.5rem, min(10.5vw, 7.5dvh), 3.75rem); /* logo height */
+  --fm-bar-h: max(var(--fm-logo-h), 1.9rem); /* the logo row (the menu button is never shorter than 1.9rem) */
+  --fm-tabs-h: 0px; /* height of the Car / Truck / Bus tabs when they sit on their own row */
+
+  --fm-px: clamp(0.75rem, 4.5vw, 1.5rem);
+  --fm-tr: 2rem;
+  --fm-bottom: 2.75rem;
+  --fm-top-plain: calc(var(--fm-bar-pt) + var(--fm-bar-h) + 0.5rem);
+  --fm-top: calc(var(--fm-top-plain) + var(--fm-tabs-h));
+}
+
+/* The Car / Truck / Bus tabs sit on their own row under the logo on portrait screens */
+@media (max-aspect-ratio: 5999/5000) and (min-height: 401px) {
+  :root {
+    --fm-tabs-h: 2.4rem;
+  }
+}
+
+/* A normal desktop or tablet screen keeps the original spacing */
+@media (min-width: 768px) and (min-height: 521px) {
+  :root {
+    --fm-px: 3rem;
+    --fm-tr: 0px;
+    --fm-bottom: 2rem;
+    --fm-top-plain: 7rem;
+    --fm-top: 7rem;
+    --fm-tabs-h: 0px;
+  }
+}
+
+@layer components {
+  /* The padded box every chapter sits in (it also respects phone notches) */
+  .fm-frame {
+    padding-top: var(--fm-top-plain);
+    padding-bottom: var(--fm-bottom);
+    padding-left: max(var(--fm-px), env(safe-area-inset-left, 0px));
+    padding-right: calc(max(var(--fm-px), env(safe-area-inset-right, 0px)) + var(--fm-tr));
+  }
+  /* Chapters 1 and 2 also have the Car / Truck / Bus tabs on top */
+  .fm-frame-tabs {
+    padding-top: var(--fm-top);
+  }
+
+  /* The big headline. It can never be wider than the screen:
+     the three limits are: the design size, the width left over (a 12 letter line must fit), and the height. */
+  .fm-h1 {
+    font-size: min(
+      var(--fm-h1-design, clamp(2.25rem, 5vw, 4.7rem)),
+      calc((100vw - 2 * var(--fm-px) - var(--fm-tr)) / 8.4),
+      11.5dvh
+    );
+    line-height: 1.05;
+  }
+
+  /* The small gold line above a headline */
+  .fm-eyebrow {
+    font-family: var(--font-mono);
+    font-size: max(0.75rem, 10px);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--color-champagne);
+  }
+  @media (max-width: 767px) {
+    .fm-eyebrow {
+      letter-spacing: 0.2em;
+    }
+  }
+  @media (max-width: 340px) {
+    .fm-eyebrow {
+      letter-spacing: 0.1em;
+    }
+  }
+
+  /* The buttons (filled and outlined) */
+  .fm-btn {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--font-mono);
+    font-size: max(0.75rem, 10px);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    text-align: center;
+    line-height: 1.25;
+  }
+  @media (max-width: 767px), (max-height: 520px) {
+    .fm-btn {
+      padding: 0.6rem 1.1rem;
+      letter-spacing: 0.14em;
+    }
+  }
+  @media (max-height: 400px) {
+    .fm-btn {
+      padding: 0.45rem 0.9rem;
+    }
+  }
+  @media (max-width: 340px) {
+    .fm-btn {
+      padding-left: 0.8rem;
+      padding-right: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  /* A chapter's text area. If a screen is too small for all the text, THIS area scrolls
+     (a thin scrollbar shows) so nothing is ever lost. "my-auto" on its child keeps the
+     text vertically centred when there is room. */
+  .fm-scroll {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1 1 0%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #89939c transparent;
+    pointer-events: auto;
+  }
+}
