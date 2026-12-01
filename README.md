@@ -132,8 +132,6 @@ forge-motion/
         └── booking/ui.jsx     Small form pieces used by the booking chapter
 ```
 
-`src/components/WheelDial.jsx` is an older chapter-picker that is not used right now.
-
 ---
 
 ## Editing the content
